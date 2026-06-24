@@ -755,7 +755,9 @@
 
     // ==================== 绘制函数 ====================
     function drawMap() {
+        if (!map || map.length === 0) return;  // 地图未初始化时跳过
         for (let r = 0; r < ROWS; r++) {
+            if (!map[r]) continue;  // 该行未初始化时跳过
             for (let c = 0; c < COLS; c++) {
                 const tile = map[r][c];
                 const x = c * TILE;
@@ -834,7 +836,9 @@
     }
 
     function drawGrass() {
+        if (!map || map.length === 0) return;
         for (let r = 0; r < ROWS; r++) {
+            if (!map[r]) continue;
             for (let c = 0; c < COLS; c++) {
                 if (map[r][c] !== GRASS) continue;
                 const x = c * TILE;
@@ -954,9 +958,9 @@
         drawMap();
 
         // 绘制坦克
-        if (player && player.alive) player.drawBody();
+        if (player && player.alive && player.drawBody) player.drawBody();
         for (const enemy of enemies) {
-            if (enemy.alive) enemy.drawBody();
+            if (enemy && enemy.alive && enemy.drawBody) enemy.drawBody();
         }
 
         // 绘制子弹
